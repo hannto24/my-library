@@ -148,7 +148,7 @@ nav button span{filter:none}
 <script>
 const $=s=>document.querySelector(s);
 // >>> PASTE YOUR GOOGLE CLIENT ID BETWEEN THE QUOTES <<<
-const GOOGLE_CLIENT_ID='6210402359-rv7rdt0sruh0ie16uqht00vrq8rqhi2m.apps.googleusercontent.com';
+const GOOGLE_CLIENT_ID='PASTE_YOUR_CLIENT_ID_HERE.apps.googleusercontent.com';
 const IC={home:'<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/>',book:'<path d="M12 6.5C10 5 7 4.3 4 4.5v14c3-.2 6 .5 8 2 2-1.5 5-2.2 8-2v-14c-3-.2-6 .5-8 2z"/><path d="M12 6.5v14"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',bookmark:'<path d="M7 3h10v18l-5-4-5 4z"/>',sliders:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',flame:'<path d="M12 3c1 4 5 6 5 11a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/>',shelf:'<path d="M6 4v13M11 4v13M16 6l3 11"/><path d="M3 20h18"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',image:'<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',edit:'<path d="M4 20l1-5L16 4l4 4L9 19z"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',down:'<path d="M6 9l6 6 6-6"/>',left:'<path d="M15 6l-6 6 6 6"/>',list:'<path d="M5 7h14M5 12h14M5 17h14"/>',swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',refresh:'<path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/>',download:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',upload:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',sort:'<path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/>',filter:'<path d="M4 5h16l-6 8v6l-4-2v-4z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/>',quote:'<path d="M9 7c-3 1-4 3-4 7h5v-5H7M18 7c-3 1-4 3-4 7h5v-5h-3"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -430,7 +430,7 @@ async function readEpub(b,buf){
 }
 async function readBook(id){
   const b=books.find(x=>x.id==id);cur=b;
-  let buf=await req(st('files').get(id));if(!buf&&b.fileId){try{buf=await(await fetch('/_blob/'+b.fileId)).arrayBuffer();await req(st('files','readwrite').put(buf,id))}catch(e){buf=null}}if(!buf&&gOn){try{toast('Downloading book from Google Drive…');const fl=await gList(),f=fl.find(x=>x.name=='f-'+id);if(f){buf=await(await gGet(f.id)).arrayBuffer();await req(st('files','readwrite').put(buf,id))}}catch(e){buf=null}}if(!buf){toast('This book’s file is on another device. Upload it here via Edit to read it.');detail(id);return}
+  let buf=await req(st('files').get(id));if(!buf&&b.fileId){try{buf=await(await fetch('/_blob/'+b.fileId)).arrayBuffer();await req(st('files','readwrite').put(buf,id))}catch(e){buf=null}}if(!buf&&gOn){try{toast('Downloading book from Google Drive…');const fl=await gList(),f=fl.find(x=>x.name=='f-'+id);if(f){buf=await(await gGet(f.id)).arrayBuffer();await req(st('files','readwrite').put(buf,id))}}catch(e){buf=null}}if(!buf){toast('This book’s file isn’t on Google Drive. Tap Sync now on the device that has the file, or upload it here via Edit.');detail(id);return}
   const rd=$('#reader');rd.hidden=false;rd.classList.remove('hc');$('#rpanel').hidden=true;$('#qbtn').hidden=true;toc=[];K=null;
   $('#rti').textContent=b.title;$('#rau').textContent=b.authors.join(', ');$('#rinfo').textContent='Loading…';
   if(b.status!='reading'){b.status='reading';b.startedAt=b.startedAt||Date.now();b.logs.unshift({date:Date.now(),text:b.progress>0?'Resumed reading':'Started reading'})}
@@ -533,7 +533,7 @@ function profile(){
   const S=(n,l)=>`<div class="card" style="margin:0"><div class="n" style="font-size:30px">${n}</div><div class="mut">${l}</div></div>`,favs=books.filter(b=>b.fav).slice(0,8);
   $('#main').innerHTML=`<div class="hd"><div><h1>Profile</h1></div></div>
   <div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="av">${esc((name[0]||'R').toUpperCase())}</div><div style="flex:1"><input value="${esc(name)}" style="font-size:20px;font-weight:700" onchange="lsSet('pname',this.value.trim()||'Reader');profile()"><div class="mut" style="margin-top:4px">${books.length} books in your library</div></div></div><button class="btn" style="width:100%;margin-top:12px" onclick="acctMenu()">${ic('swap')} Switch or add account · ${esc(curPName())}</button></div>
-  <div class="card"><h3>Sync &amp; backup</h3><div class="mut" id="syn2">${esc(syncSt)}</div><div class="row" style="margin-top:10px"><button class="btn" onclick="syncNow()">${ic('refresh')} ${gOn?'Sync now':'Connect Google Drive'}</button><button class="btn" onclick="exportLib()">${ic('download')} Export</button><label class="btn" style="text-align:center">${ic('upload')} Import<input type="file" hidden accept=".json,application/json" onchange="importLib(this)"></label></div></div>
+  <div class="card"><h3>Sync &amp; backup</h3><div class="mut" id="syn2">${esc(syncSt)}</div><div class="row" style="margin-top:10px"><button class="btn" onclick="sharedLib()">${ic('book')} Shared library</button><button class="btn" onclick="shareShelf()">${ic('upload')} Share my shelf</button>${gOn?`<button class="btn" onclick="gOff(true)">${ic('swap')} Switch Google account</button><button class="btn" onclick="gOff(false)">Disconnect</button>`:''}</div><div class="row" style="margin-top:10px"><button class="btn" onclick="syncNow()">${ic('refresh')} ${gOn?'Sync now':'Connect Google Drive'}</button><button class="btn" onclick="exportLib()">${ic('download')} Export</button><label class="btn" style="text-align:center">${ic('upload')} Import<input type="file" hidden accept=".json,application/json" onchange="importLib(this)"></label></div></div>
   <h3 style="margin:18px 4px 8px;color:var(--ac)">Favorite Reads</h3><div class="fsh">${favs.map(b=>`<div onclick="openBook('${b.id}')">${cover(b)}</div>`).join('')||'<div class="mut" style="color:#fff9;padding:30px 0">Mark books as favorites to show them here.</div>'}</div>
   <div class="mut lb" style="margin-top:22px">YOUR ${yr} READING</div>
   <div class="card" style="display:flex;gap:16px;align-items:center"><svg width="110" height="110" viewBox="0 0 110 110" style="flex:none"><circle cx="55" cy="55" r="${R}" fill="none" stroke="var(--ln)" stroke-width="10"/><circle cx="55" cy="55" r="${R}" fill="none" stroke="var(--pk)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pc} ${C}" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" font-size="26" font-weight="700" fill="var(--tx)">${dy.length}</text></svg><div style="flex:1"><h3 style="margin:0">Reading Goal</h3><div class="mut" style="margin-bottom:8px">${goal?`${dy.length} of ${goal} books`:'Set a yearly goal'}</div><input type="number" min="0" placeholder="Books this year" value="${goal||''}" onchange="lsSet('goal',Math.max(0,+this.value||0));profile()"></div></div>
@@ -618,7 +618,7 @@ function switchAcct(id,wait){if(id==PID){$('#dlg').close();return}try{localStora
 function newAcct(){const n=$('#na').value.trim();if(!n)return;const id='p'+Date.now();PLIST.push({id,name:n});savePL();pushProfiles();try{localStorage.setItem(UID+'~'+id+':pname',n);localStorage.setItem(UID+'~'+id+':prefUpd',Date.now())}catch(e){}toast('Creating '+n+'…');switchAcct(id,800)}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ===== Google Drive sync (your own Drive, hidden app folder) ===== */
-let gTok=null,gExp=0,gOn=false,gBusy=false,gT=null,gDel={},gLast=0;
+let gPick=false,gTok=null,gExp=0,gOn=false,gBusy=false,gT=null,gDel={},gLast=0;
 try{gOn=localStorage.getItem('gd_on')=='1';gDel=JSON.parse(localStorage.getItem('gd_del')||'{}')}catch(e){}
 const gSaveDel=()=>{try{localStorage.setItem('gd_del',JSON.stringify(gDel))}catch(e){}};
 const gStat=t=>{syncSt=t;const e=$('#syn2');if(e)e.textContent=t};
@@ -628,12 +628,13 @@ async function gAuth(interactive){
   if(gTok&&Date.now()<gExp)return gTok;
   if(GOOGLE_CLIENT_ID.startsWith('PASTE'))throw new Error('noid');
   await gLoad();
-  return new Promise((ok,no)=>{const c=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.appdata',callback:r=>{if(r.error)return no(new Error(r.error));gTok=r.access_token;gExp=Date.now()+(r.expires_in-60)*1000;ok(gTok)},error_callback:e=>no(new Error((e&&e.type)||'auth'))});c.requestAccessToken({prompt:interactive?'':'none'})})}
+  return new Promise((ok,no)=>{const c=google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'https://www.googleapis.com/auth/drive.appdata',callback:r=>{if(r.error)return no(new Error(r.error));gTok=r.access_token;gExp=Date.now()+(r.expires_in-60)*1000;ok(gTok)},error_callback:e=>no(new Error((e&&e.type)||'auth'))});c.requestAccessToken({prompt:interactive?(gPick?'select_account':''):'none'})})}
 async function gf(u,o={}){const t=await gAuth(false);const r=await fetch(u,{...o,headers:{Authorization:'Bearer '+t,...(o.headers||{})}});if(!r.ok)throw new Error('http'+r.status);return r}
 async function gList(){const out=[];let pt='';do{const r=await(await gf('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=1000&fields=nextPageToken,files(id,name)'+(pt?'&pageToken='+pt:''))).json();out.push(...r.files);pt=r.nextPageToken}while(pt);return out}
 async function gPut(name,blob,type,id){const meta=id?{}:{name,parents:['appDataFolder']},bd='bnd'+Date.now();
   const body=new Blob([`--${bd}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(meta)}\r\n--${bd}\r\nContent-Type: ${type}\r\n\r\n`,blob,`\r\n--${bd}--`]);
   return(await gf(`https://www.googleapis.com/upload/drive/v3/files${id?'/'+id:''}?uploadType=multipart`,{method:id?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body})).json()}
+async function gPutBig(name,blob){const r=await gf('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable',{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':'application/octet-stream'},body:JSON.stringify({name,parents:['appDataFolder']})});const u=r.headers.get('Location');if(!u)throw new Error('noloc');const p=await fetch(u,{method:'PUT',body:blob});if(!p.ok)throw new Error('http'+p.status);return p.json()}
 const gGet=id=>gf(`https://www.googleapis.com/drive/v3/files/${id}?alt=media`);
 async function gSync(manual){
   if(gBusy)return;gBusy=true;gStat('Syncing…');
@@ -652,10 +653,11 @@ async function gSync(manual){
     gSaveDel();
     const lib={books:Object.fromEntries(books.map(b=>[b.id,b])),del:gDel,upd:Date.now()};
     await gPut('lib.json',new Blob([JSON.stringify(lib)],{type:'application/json'}),'application/json',by['lib.json']&&by['lib.json'].id);
-    for(const b of books){if(!b.hasFile||by['f-'+b.id])continue;const buf=await req(st('files').get(b.id));if(buf)await gPut('f-'+b.id,new Blob([buf]),'application/octet-stream')}
+    let bad=0,up=0;const need=books.filter(b=>b.hasFile&&!by['f-'+b.id]);
+    for(const b of need){try{const buf=await req(st('files').get(b.id));if(!buf)continue;gStat(`Uploading book files… ${++up} of ${need.length}`);const bl=new Blob([buf]);bl.size>4e6?await gPutBig('f-'+b.id,bl):await gPut('f-'+b.id,bl,'application/octet-stream')}catch(e){bad++}}
     for(const id of Object.keys(gDel))if(by['f-'+id])gf('https://www.googleapis.com/drive/v3/files/'+by['f-'+id].id,{method:'DELETE'}).catch(()=>{});
     gOn=true;try{localStorage.setItem('gd_on','1')}catch(e){}
-    gLast=Date.now();gStat('Synced with Google Drive ✓ · '+gClock());if(manual)toast('Synced with Google Drive');render();
+    gPick=false;gLast=Date.now();gStat('Synced with Google Drive ✓ · '+gClock()+(bad?` · ${bad} book file(s) could not upload (try again on Wi-Fi)`:''));if(manual)toast('Synced with Google Drive');render();
   }catch(e){
     if(e.message=='noid'){gStat('Paste your Google Client ID into index.html first (GOOGLE_CLIENT_ID).');toast('Add your Google Client ID in index.html')}
     else if(!manual&&gOn)gStat('Tap Sync now to reconnect Google Drive.');
@@ -668,6 +670,46 @@ function pushBook(b){gSched()}
 function tomb(id){gDel[id]=Date.now();gSaveDel();gSched()}
 function syncNow(){gSync(true)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&gOn&&Date.now()-gLast>60000)gSync(false)});
+
+function gOff(clear){
+  if(!confirm(clear?'Switch Google account? This clears the copy of your library on this device. It stays safe in the old account’s Drive. You will then sign in with the other account.':'Disconnect Google Drive? Your books stay on this device but stop syncing.'))return;
+  try{if(gTok&&window.google)google.accounts.oauth2.revoke(gTok)}catch(e){}
+  gTok=null;gExp=0;gOn=false;gDel={};try{localStorage.setItem('gd_on','0');localStorage.setItem('gd_del','{}')}catch(e){}
+  const done=()=>{gStat('Not connected. Connect Google Drive to sync your devices.');render();if(clear){gPick=true;gSync(true)}};
+  if(clear)Promise.all([req(st('books','readwrite').clear()),req(st('files','readwrite').clear())]).then(()=>{books=[];done()});else done()}
+function shareShelf(){
+  const l=books.filter(inShelf);if(!l.length){toast('Nothing on this shelf to share');return}
+  const h=l.map(b=>`<div class="b">${b.cover?`<img src="${b.cover}">`:''}<h3>${esc(b.title)}</h3><p>${esc(b.authors.join(', '))}${b.series?' · '+esc(b.series)+(b.seriesNo?' #'+esc(b.seriesNo):''):''}</p>${b.rating?`<p>${'★'.repeat(b.rating)}</p>`:''}<p class="s">${esc((b.synopsis||'').slice(0,300))}</p></div>`).join('');
+  const doc=`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My bookshelf</title><style>body{font:16px system-ui;background:#1e0a0e;color:#f4e6e6;margin:0;padding:20px}h1{font-weight:600}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}.b img{width:100%;border-radius:10px}.b h3{margin:8px 0 2px;font-size:15px}.b p{margin:0;opacity:.75;font-size:13px}.b .s{margin-top:6px}</style><h1>My bookshelf</h1><div class="g">${h}</div>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([doc],{type:'text/html'}));a.download='my-bookshelf.html';document.body.appendChild(a);a.click();a.remove();toast('Shelf page saved. Send or host the file to share it.')}
+setInterval(()=>{if(gOn&&!document.hidden&&!gBusy&&Date.now()-gLast>45000)gSync(false)},30000);
+
+/* ===== Shared library: friends add your files, keep their own notes/status ===== */
+const shCode=()=>{try{return localStorage.getItem('shcode')||''}catch(e){return ''}};
+function shOpen(h){$('#dlg').innerHTML=h;if(!$('#dlg').open)$('#dlg').showModal()}
+function shSave(){const v=$('#shc').value.trim();if(!v.includes(':'))return toast('Code looks wrong. It should be FOLDERID:APIKEY');try{localStorage.setItem('shcode',v)}catch(e){}sharedLib()}
+function shReset(){try{localStorage.removeItem('shcode')}catch(e){}sharedLib()}
+async function sharedLib(){
+  const c=shCode();
+  if(!c){shOpen(`<h2 style="margin:0 0 8px">Shared library</h2><p class="mut">Paste the invite code you were given (it looks like FOLDERID:APIKEY).</p><input id="shc" placeholder="Invite code"><div class="sv"><button class="btn p" style="width:100%;padding:14px" onclick="shSave()">Connect</button></div>`);return}
+  shOpen('<h2 style="margin:0 0 8px">Shared library</h2><p class="mut">Loading…</p>');
+  const[fid,key]=c.split(':');
+  try{
+    const r=await fetch('https://www.googleapis.com/drive/v3/files?pageSize=200&orderBy=name&fields=files(id,name,size)&q='+encodeURIComponent(`'${fid}' in parents and trashed=false`)+'&key='+key);
+    if(!r.ok)throw new Error(r.status);
+    window._sh=((await r.json()).files||[]).filter(f=>/\.(epub|pdf)$/i.test(f.name));
+    shOpen(`<h2 style="margin:0 0 4px">Shared library</h2><p class="mut">Add a book to your own library. Your notes, quotes, ratings and reading progress stay yours.</p>`+
+      (_sh.map((f,i)=>{const a=books.some(b=>b.sharedId==f.id);return `<div class="mrow" style="display:flex;gap:10px;align-items:center;padding:12px;margin:8px 0"><div style="flex:1;min-width:0"><b>${esc(f.name.replace(/\.(epub|pdf)$/i,''))}</b><div class="mut">${/pdf$/i.test(f.name)?'PDF':'EPUB'}${f.size?' · '+Math.round(f.size/1048576*10)/10+' MB':''}</div></div><button class="btn ${a?'':'p'}" ${a?'disabled':''} onclick="shAdd(${i})">${a?'Added':'Add'}</button></div>`}).join('')||'<p class="mut">No EPUB or PDF files in the shared folder yet.</p>')+
+      `<div class="row" style="margin-top:12px"><button class="btn" onclick="shReset()">Change invite code</button><button class="btn" onclick="$('#dlg').close()">Close</button></div>`);
+  }catch(e){shOpen(`<h2 style="margin:0 0 8px">Shared library</h2><p class="mut">Could not load the shared folder (${esc(e.message)}). Check the invite code and that the folder is shared as “Anyone with the link”.</p><div class="row"><button class="btn" onclick="shReset()">Change invite code</button><button class="btn" onclick="$('#dlg').close()">Close</button></div>`)}
+}
+async function shAdd(i){
+  const f=_sh[i],[,key]=shCode().split(':');toast('Downloading…');
+  try{const r=await fetch(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media&key=${key}`);if(!r.ok)throw new Error(r.status);const buf=await r.arrayBuffer();
+    $('#dlg').close();openBook(null);cur.sharedId=f.id;
+    await setEpub({files:[new File([buf],f.name,{type:/pdf$/i.test(f.name)?'application/pdf':'application/epub+zip'})]});toast('Check the details, then Save.')}
+  catch(e){toast('Download failed ('+e.message+').')}
+}
 
 init().then(()=>{if(gOn)setTimeout(()=>gSync(false),1200)});
 </script>
